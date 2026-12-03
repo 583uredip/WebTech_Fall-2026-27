@@ -30,7 +30,6 @@ include "../../Controller/registrationController.php";
         <input type="password" id="Password" name="Password">
         <span class="error"><?php echo $PasswordError;?></span>
         <input type="submit" id="submit" value="Register" >
-
     </form>
-</body>
+<p>Already have an account? <a href="Login.php">Login</a></p></body>
 </html>
