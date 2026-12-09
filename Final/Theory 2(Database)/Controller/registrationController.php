@@ -61,8 +61,24 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST")
     if ($NameError === "" && $PhoneError === "" && $EmailError === ""
         && $UsernameError === "" && $PasswordError === "")
     {
-        header("Location: Dashbord.php");
-        exit();
+        $bd=new Database();
+        if($bd->userExit($Username,$Email))
+            {
+                $UsernameError="User Alredy Exist";
+            }
+            else if($bd->creatuser($Name,$Phone,$Email,$Username,$Password))
+                {
+                        header("Location: Dashbord.php");
+                        exit();
+                }
+
+                else
+                    {
+                        $UsernameError="Registration Faild,Try Again";
+                    }
+
     }
-}
+
+    }
+
 ?>

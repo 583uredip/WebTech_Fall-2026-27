@@ -37,7 +37,34 @@ class Database
         return $exist;
     }
     
+    public function creatuser($name,$email,$username,$password)
+    {
+        $hashpassword=password_hash($password,PASSWORD_DEFAULT);
+        $sql="INSERT INTO users (name,phone,email,username,password) VALUES(?,?,?,?,?)";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("sssss",$name,$phone,$email,$username,$hashpassword);
+        $succes=$stmt->execute();
+        $stmt->close();
+        return $succes;
+
+    }
     
+    public function loginUser($UserName,$Password)
+    {
+        $sql="SELECT id,name,username,password FROM users WHERE username=?";
+        $stmt=$this->conn->prepare($sql);
+        $stmt->bind_param("S",$UserName);
+        $stmt->execute();
+        $result=$stmt->get_result();
+        $user=$result->fetch_assoc();
+        $stmt->close();
+        if($user && password_verify($Password,$user["password"]))
+            {
+                return $user;
+            }
+              return null;
+    }
+  
     
     }
 
